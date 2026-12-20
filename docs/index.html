@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Magnitudle MCP connector: documentation</title>
+<meta name="description" content="Documentation for the Magnitudle MCP connector for Claude: a free daily estimation game with three read-only tools.">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.6;color:#14202e}code{background:#eef2f6;padding:2px 6px;border-radius:4px}pre{background:#0f1828;color:#e8f0f8;padding:16px;border-radius:8px;overflow:auto}h1,h2{line-height:1.25}</style>
+</head><body>
+<h1>Magnitudle MCP connector</h1>
+<p>Magnitudle is a free daily estimation game at <a href="https://www.magnitudle.net/">magnitudle</a>. Every day it asks you to estimate the size of everyday objects, animals and landmarks, then scores your guess by how close your order of magnitude was. This connector brings the daily rounds into Claude so you can play in conversation.</p>
+<h2>Tools</h2>
+<ul>
+<li><code>get_daily_question</code>: returns today's rounds (object names and variants). Answers stay hidden until you guess.</li>
+<li><code>score_guess</code>: takes a round index and your guess in meters, returns the true size, the ratio, and a band (spot on, close, warm, far).</li>
+<li><code>get_scale_hint</code>: returns the order of magnitude and a familiar comparison for a round, without revealing the answer.</li>
+</ul>
+<p>All three tools are read-only. They compute from the public daily question feed and store nothing about you.</p>
+<h2>Example prompts</h2>
+<ul>
+<li>Play today's Magnitudle with me.</li>
+<li>Give me a hint for round 2, then I will guess.</li>
+<li>I guess the ukulele is 0.6 meters. How did I do?</li>
+</ul>
+<h2>Connect</h2>
+<p>Add the server as a custom connector in Claude with this URL:</p>
+<pre>https://magnitudle-mcp.anna-nowak776622.workers.dev/mcp</pre>
+<h2>Privacy and support</h2>
+<p>Privacy policy: <a href="https://www.magnitudle.net/privacy">https://www.magnitudle.net/privacy</a>. Support: support@magnitudle.net. The game itself is free with no ads at <a href="https://www.magnitudle.net/">magnitudle</a>.</p>
+</body></html>
